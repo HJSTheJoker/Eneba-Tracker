@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - changedetection-data:/datastore
+    environment:
+      - TZ=${TZ:-UTC}
+
+  # Optional browser for JS-heavy pages. Uncomment to enable.
+  # browser-sockpuppet-chrome:
+  #   image: dgtlmoon/sockpuppetbrowser:latest
+  #   restart: unless-stopped
+  #   environment:
+  #     - SCREEN_WIDTH=1280
+  #     - SCREEN_HEIGHT=800
+  #     - SCREEN_DEPTH=16
+  #   ports:
+  #     - "127.0.0.1:3000:3000"
+
+  deal-detector:
+    build: ./deal-detector
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - deal-detector-data:/data
+
+volumes:
+  changedetection-data:
+  deal-detector-data:
